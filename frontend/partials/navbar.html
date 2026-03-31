@@ -1,0 +1,20 @@
+<nav class="navbar">
+    <div class="logo">🏠 Home Assistant</div>
+
+    <div class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="chatbot.html">Chatbot</a>
+        <a href="prediction.html">Prediction</a>
+        <a href="upload.html">Upload</a>
+        <a href="quotes.html">Quotes</a>
+        <a href="agent.html">Agent</a>
+        <a href="dashboard.html">Dashboard</a>
+        <a href="login.html" onclick="logout()">Logout</a>
+    </div>
+</nav>
+
+<script>
+function logout() {
+    localStorage.removeItem("userEmail");
+}
+</script>

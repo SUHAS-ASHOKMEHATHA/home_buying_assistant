@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Upload PDF</title>
+
+<style>
+/* =========================
+   GOOGLE FONT (ADD IN HEAD)
+========================= */
+/* <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&display=swap" rel="stylesheet"> */
+
+/* =========================
+   GLOBAL RESET
+========================= */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    min-height: 100vh;
+    color: #fff;
+    overflow-x: hidden;
+
+    background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+    background-size: 300% 300%;
+    animation: gradientShift 10s ease infinite;
+}
+
+/* =========================
+   BACKGROUND ANIMATION
+========================= */
+@keyframes gradientShift {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+/* =========================
+   HEADER (MODERN GLASS)
+========================= */
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 18px 40px;
+
+    background: rgba(255,255,255,0.05);
+    backdrop-filter: blur(20px);
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+}
+
+header h1 {
+    font-size: 20px;
+    font-weight: 600;
+    color: #00eaff;
+    letter-spacing: 0.5px;
+}
+
+/* NAV */
+header a {
+    text-decoration: none;
+    color: #ccc;
+    padding: 8px 14px;
+    border-radius: 10px;
+    transition: 0.3s;
+}
+
+header a:hover {
+    background: rgba(255,255,255,0.1);
+    color: #00eaff;
+}
+
+/* =========================
+   MAIN SECTION
+========================= */
+section {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 30px;
+    min-height: calc(100vh - 80px);
+}
+
+/* =========================
+   UPLOAD CARD
+========================= */
+.upload-box {
+    width: 420px;
+    max-width: 95%;
+    padding: 30px;
+    border-radius: 22px;
+
+    background: rgba(255,255,255,0.06);
+    backdrop-filter: blur(25px);
+    border: 1px solid rgba(255,255,255,0.15);
+
+    box-shadow: 0 20px 60px rgba(0,0,0,0.5);
+    transition: all 0.35s ease;
+}
+
+.upload-box:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 25px 70px rgba(0,255,255,0.25);
+}
+
+/* =========================
+   FILE INPUT AREA
+========================= */
+input[type="file"] {
+    display: none;
+}
+
+.file-label {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    padding: 28px;
+    border-radius: 16px;
+    cursor: pointer;
+
+    background: rgba(255,255,255,0.05);
+    border: 2px dashed rgba(255,255,255,0.2);
+
+    transition: all 0.3s ease;
+}
+
+.file-label:hover {
+    background: rgba(255,255,255,0.12);
+    transform: scale(1.02);
+    border-color: #00eaff;
+}
+
+.file-label::before {
+    content: "📂";
+    font-size: 30px;
+    margin-bottom: 10px;
+}
+
+/* FILE NAME */
+#fileName {
+    margin-top: 12px;
+    font-size: 13px;
+    color: #aaa;
+    text-align: center;
+}
+
+/* =========================
+   BUTTON (MODERN CTA)
+========================= */
+button {
+    width: 100%;
+    padding: 13px;
+    margin-top: 18px;
+
+    border-radius: 14px;
+    border: none;
+    cursor: pointer;
+
+    background: linear-gradient(135deg, #00eaff, #00ff9d);
+    color: #000;
+    font-weight: 600;
+    font-size: 15px;
+
+    transition: all 0.25s ease;
+}
+
+button:hover {
+    transform: translateY(-2px) scale(1.02);
+    box-shadow: 0 10px 30px rgba(0,255,255,0.6);
+}
+
+/* =========================
+   RESULT CARD
+========================= */
+.result-card {
+    margin-top: 22px;
+    padding: 22px;
+    border-radius: 16px;
+
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.2);
+
+    animation: fadeUp 0.5s ease;
+}
+
+.result-card h3 {
+    margin-bottom: 12px;
+    color: #00ffd5;
+    font-weight: 600;
+}
+
+/* ITEMS */
+.result-item {
+    margin: 10px 0;
+    font-size: 15px;
+    color: #e6e6e6;
+}
+
+/* =========================
+   QUOTE CARD (HIGHLIGHT)
+========================= */
+.quote-card {
+    margin-top: 14px;
+    padding: 16px;
+    border-radius: 14px;
+
+    background: linear-gradient(135deg, rgba(0,255,255,0.12), rgba(0,255,157,0.08));
+    border: 1px solid rgba(0,255,255,0.35);
+
+    transition: all 0.3s ease;
+}
+
+.quote-card:hover {
+    transform: translateY(-4px) scale(1.03);
+    box-shadow: 0 15px 40px rgba(0,255,255,0.4);
+}
+
+/* =========================
+   ANIMATIONS
+========================= */
+@keyframes fadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* =========================
+   RESPONSIVE
+========================= */
+@media (max-width: 768px) {
+    header {
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .upload-box {
+        padding: 22px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>📄 Upload Loan Document</h1>
+    <a href="index.html">Home</a>
+</header>
+
+<section>
+<div class="upload-box">
+
+<label class="file-label">
+    Select PDF
+    <input type="file" id="file" onchange="showFileName()">
+</label>
+
+<div id="fileName">No file selected</div>
+
+<button onclick="uploadFile()">Upload</button>
+
+<div id="output"></div>
+
+</div>
+</section>
+
+<script src="js/api.js"></script>
+<script>
+
+function showFileName() {
+    const file = document.getElementById("file").files[0];
+    document.getElementById("fileName").innerText =
+        file ? file.name : "No file selected";
+}
+
+async function uploadFile() {
+
+    const file = document.getElementById("file").files[0];
+    const output = document.getElementById("output");
+
+    if (!file) {
+        alert("Select file!");
+        return;
+    }
+
+    const formData = new FormData();
+    formData.append("file", file);
+
+    output.innerHTML = "Uploading and analyzing... ⏳";
+
+    try {
+        // ==============================
+        // 📤 STEP 1: UPLOAD (USING api.js)
+        // ==============================
+        const data = await apiRequest("/upload/", "POST", formData, true);
+
+        console.log("UPLOAD:", data);
+
+        // ✅ VALIDATION
+        if (!data || !data.extracted_data) {
+            output.innerHTML = "❌ Upload failed";
+            return;
+        }
+
+        const d = data.extracted_data;
+
+        const loanAmount = d.loan_amount ?? "N/A";
+        const interestRate = d.interest_rate ?? "N/A";
+        const loanTerm = d.loan_term ?? "N/A";
+        const emi = d.monthly_payment ?? "N/A";
+
+        // ==============================
+        // 📊 SHOW EXTRACTED DATA
+        // ==============================
+        output.innerHTML = `
+        <div class="result-card">
+            <h3>Loan Details</h3>
+            <div class="result-item">💰 ₹${loanAmount}</div>
+            <div class="result-item">📈 ${interestRate}%</div>
+            <div class="result-item">📅 ${loanTerm} years</div>
+            <div class="result-item">💳 ₹${emi}</div>
+        </div>
+        `;
+
+        // 🔴 STOP if loan not found
+        if (!loanAmount || loanAmount === "N/A") {
+            output.innerHTML += `<div class="result-card">⚠️ Loan amount not found in PDF</div>`;
+            return;
+        }
+
+        // ==============================
+        // 💰 STEP 2: GET QUOTES (USING api.js)
+        // ==============================
+        const quotesData = await apiRequest("/quotes/", "POST", {
+            credit_score: 720,
+            loan_amount: Number(loanAmount)
+        });
+
+        console.log("QUOTES:", quotesData);
+
+        // ✅ FIX: backend uses "quotes"
+        if (!quotesData || !quotesData.quotes) {
+            output.innerHTML += `<div class="result-card">❌ Failed to fetch quotes</div>`;
+            return;
+        }
+
+        const quotes = quotesData.quotes;
+
+        // ==============================
+        // 📊 DISPLAY QUOTES
+        // ==============================
+        output.innerHTML += `<div class="result-card"><h3>Best Options</h3></div>`;
+
+        if (quotes.length === 0) {
+            output.innerHTML += `<div class="result-card">No quotes available</div>`;
+            return;
+        }
+
+        quotes.forEach(q => {
+            output.innerHTML += `
+            <div class="quote-card">
+                📈 Rate: ${q.rate || q.interest_rate}% <br>
+                📅 Term: ${q.term_years} years <br>
+                💳 EMI: ₹${q.monthly_payment}
+            </div>
+            `;
+        });
+
+    } catch (err) {
+        console.error("ERROR:", err.message);
+        output.innerHTML = `⚠️ ${err.message}`;
+    }
+}
+
+</script>
+</body>
+</html>

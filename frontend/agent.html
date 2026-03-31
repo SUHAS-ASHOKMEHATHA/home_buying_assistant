@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Agent</title>
+
+    <style>
+
+/* ===== RESET ===== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+/* ===== BODY (ANIMATED GRADIENT) ===== */
+body {
+    min-height: 100vh;
+    color: #fff;
+    background: linear-gradient(-45deg, #0f2027, #203a43, #2c5364, #1c1c2b);
+    background-size: 400% 400%;
+    animation: gradientMove 12s ease infinite;
+}
+
+@keyframes gradientMove {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+/* ===== HEADER ===== */
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 50px;
+
+    background: rgba(255,255,255,0.05);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+}
+
+header h1 {
+    text-shadow: 0 0 10px rgba(0,255,255,0.5);
+}
+
+/* ===== NAV ===== */
+nav a {
+    text-decoration: none;
+    color: white;
+    padding: 8px 14px;
+    border-radius: 12px;
+    transition: 0.3s;
+}
+
+nav a:hover {
+    background: rgba(255,255,255,0.15);
+    box-shadow: 0 0 10px rgba(0,255,255,0.6);
+}
+
+/* ===== SECTION CONTAINER ===== */
+section {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    margin-top: 80px;
+    padding: 30px;
+}
+
+/* ===== GLASS CARD ===== */
+.agent-box {
+    width: 400px;
+    max-width: 90%;
+    padding: 30px;
+    border-radius: 20px;
+
+    background: rgba(255,255,255,0.08);
+    backdrop-filter: blur(18px);
+    border: 1px solid rgba(255,255,255,0.15);
+
+    box-shadow: 0 0 30px rgba(0,0,0,0.4);
+    text-align: center;
+    animation: fadeIn 0.8s ease;
+}
+
+/* ===== INPUT ===== */
+input {
+    width: 100%;
+    padding: 12px;
+    border-radius: 12px;
+    border: none;
+    outline: none;
+
+    background: rgba(255,255,255,0.1);
+    color: white;
+    margin-bottom: 15px;
+}
+
+input::placeholder {
+    color: #ccc;
+}
+
+/* ===== BUTTON ===== */
+button {
+    width: 100%;
+    padding: 12px;
+    border-radius: 12px;
+    border: none;
+    cursor: pointer;
+
+    background: rgba(0,255,255,0.2);
+    color: white;
+    font-weight: bold;
+
+    transition: 0.3s;
+}
+
+button:hover {
+    background: rgba(0,255,255,0.4);
+    box-shadow: 0 0 15px rgba(0,255,255,0.7);
+    transform: translateY(-2px);
+}
+
+/* ===== RESULT CARD ===== */
+#agent {
+    margin-top: 20px;
+    text-align: left;
+    padding: 15px;
+    border-radius: 15px;
+
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.1);
+}
+
+/* ===== TEXT ===== */
+#agent p {
+    margin: 8px 0;
+    color: #ddd;
+}
+
+#agent b {
+    color: #fff;
+}
+
+/* ===== ANIMATION ===== */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 768px) {
+    header {
+        flex-direction: column;
+        gap: 10px;
+        text-align: center;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>👨‍💼 Loan Agent</h1>
+    <nav>
+        <a href="index.html">Home</a>
+    </nav>
+</header>
+
+<section>
+
+    <input id="agentId" placeholder="Enter Agent ID">
+    <button onclick="getAgent()">Get Agent</button>
+
+    <div id="agent"></div>
+
+</section>
+
+<script src="js/api.js"></script>
+
+<script>
+async function getAgent() {
+
+    const id = document.getElementById("agentId").value;
+    const container = document.getElementById("agent");
+
+    if (!id) {
+        container.innerHTML = "⚠️ Please enter Agent ID";
+        return;
+    }
+
+    container.innerHTML = "⏳ Loading...";
+
+    try {
+        const res = await fetch(BASE_URL + "/agent/" + id);
+
+        const data = await res.json();
+
+        console.log("Agent API:", data); // 🔍 DEBUG
+
+        // ✅ Handle both response formats
+        const agent = data.agent || data;
+
+        if (!agent || !agent.name) {
+            container.innerHTML = "❌ Agent not found";
+            return;
+        }
+
+        container.innerHTML = `
+            <p><b>Name:</b> ${agent.name}</p>
+            <p><b>Email:</b> ${agent.email}</p>
+            <p><b>Phone:</b> ${agent.phone}</p>
+        `;
+
+    } catch (error) {
+        console.error(error);
+        container.innerHTML = "❌ Failed to load agent";
+    }
+}
+</script>
+</body>
+</html>

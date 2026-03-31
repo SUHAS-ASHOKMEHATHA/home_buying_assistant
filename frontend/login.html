@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Login</title>
+<style>
+
+/* =========================
+   GOOGLE FONT (ADD IN HEAD)
+========================= */
+/* <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&display=swap" rel="stylesheet"> */
+
+/* =========================
+   RESET
+========================= */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    min-height: 100vh;
+    color: #fff;
+
+    background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+    background-size: 300% 300%;
+    animation: gradientShift 12s ease infinite;
+}
+
+/* =========================
+   BACKGROUND ANIMATION
+========================= */
+@keyframes gradientShift {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+/* =========================
+   HEADER
+========================= */
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 18px 40px;
+
+    background: rgba(255,255,255,0.05);
+    backdrop-filter: blur(18px);
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+}
+
+header h1 {
+    font-size: 20px;
+    font-weight: 600;
+    color: #00eaff;
+}
+
+/* NAV */
+nav a {
+    margin-left: 12px;
+    text-decoration: none;
+    color: #ccc;
+    padding: 8px 14px;
+    border-radius: 10px;
+    transition: 0.3s ease;
+}
+
+nav a:hover {
+    background: rgba(255,255,255,0.1);
+    color: #00eaff;
+}
+
+/* =========================
+   SECTION
+========================= */
+section {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: calc(100vh - 80px);
+    padding: 20px;
+}
+
+/* =========================
+   LOGIN CARD
+========================= */
+.login-box {
+    width: 380px;
+    max-width: 95%;
+    padding: 30px;
+    border-radius: 20px;
+
+    background: rgba(255,255,255,0.06);
+    backdrop-filter: blur(25px);
+    border: 1px solid rgba(255,255,255,0.15);
+
+    box-shadow: 0 20px 60px rgba(0,0,0,0.5);
+    animation: fadeUp 0.6s ease;
+}
+
+/* TITLE */
+.login-box h2 {
+    text-align: center;
+    margin-bottom: 20px;
+    font-weight: 600;
+    color: #00ffd5;
+}
+
+/* =========================
+   INPUT GROUP
+========================= */
+.input-group {
+    position: relative;
+    margin-bottom: 18px;
+}
+
+.input-group input {
+    width: 100%;
+    padding: 14px;
+    border-radius: 12px;
+    border: none;
+    outline: none;
+
+    background: rgba(255,255,255,0.08);
+    color: white;
+    font-size: 14px;
+}
+
+/* LABEL */
+.input-group label {
+    position: absolute;
+    top: 50%;
+    left: 14px;
+    transform: translateY(-50%);
+    font-size: 13px;
+    color: #aaa;
+    pointer-events: none;
+    transition: 0.3s ease;
+}
+
+/* FLOAT EFFECT */
+.input-group input:focus + label,
+.input-group input:not(:placeholder-shown) + label {
+    top: -8px;
+    left: 10px;
+    font-size: 11px;
+    background: #0f2027;
+    padding: 0 6px;
+    color: #00eaff;
+}
+
+/* FOCUS */
+input:focus {
+    box-shadow: 0 0 12px rgba(0,255,255,0.5);
+}
+
+/* =========================
+   PASSWORD TOGGLE (OPTIONAL)
+========================= */
+.password-wrapper {
+    position: relative;
+}
+
+.toggle-password {
+    position: absolute;
+    right: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    cursor: pointer;
+    font-size: 14px;
+    color: #aaa;
+}
+
+/* =========================
+   BUTTON
+========================= */
+button {
+    width: 100%;
+    padding: 14px;
+    margin-top: 10px;
+
+    border-radius: 14px;
+    border: none;
+    cursor: pointer;
+
+    background: linear-gradient(135deg, #00eaff, #00ff9d);
+    color: #000;
+    font-weight: 600;
+    font-size: 15px;
+
+    transition: all 0.25s ease;
+}
+
+button:hover {
+    transform: translateY(-2px) scale(1.02);
+    box-shadow: 0 10px 30px rgba(0,255,255,0.6);
+}
+
+/* =========================
+   MESSAGE
+========================= */
+#message {
+    margin-top: 15px;
+    font-size: 14px;
+    text-align: center;
+}
+
+#message.success {
+    color: #00ff9d;
+}
+
+#message.error {
+    color: #ff6b6b;
+}
+
+/* =========================
+   ANIMATION
+========================= */
+@keyframes fadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* =========================
+   RESPONSIVE
+========================= */
+@media (max-width: 768px) {
+    header {
+        flex-direction: column;
+        gap: 10px;
+        text-align: center;
+    }
+
+    .login-box {
+        padding: 22px;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>🔐 Login</h1>
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="register.html">Register</a>
+    </nav>
+</header>
+
+<section>
+
+    <div class="login-box">
+
+        <h2>Login to Your Account</h2>
+
+        <div class="input-group">
+            <input type="email" id="email" placeholder=" " required>
+            <label>Email Address</label>
+        </div>
+
+        <div class="input-group password-wrapper">
+            <input type="password" id="password" placeholder=" " required>
+            <label>Password</label>
+            <span class="toggle-password" onclick="togglePassword()">👁</span>
+        </div>
+
+        <button onclick="login()">Login</button>
+
+        <p id="message"></p>
+
+    </div>
+
+</section>
+
+<script src="js/api.js"></script>
+<script>
+async function login() {
+
+    const email = document.getElementById("email").value;
+    const password = document.getElementById("password").value;
+
+    const res = await fetch(BASE_URL + "/user/login", {
+        method: "POST",
+        headers: {
+            "Content-Type": "application/json"
+        },
+        body: JSON.stringify({ email, password })
+    });
+
+    const data = await res.json();
+
+    document.getElementById("message").innerText =
+        data.message || data.error;
+
+    // ✅ FIX: SAVE EMAIL
+    if (data.message === "Login successful") {
+
+        localStorage.setItem("userEmail", email);   // ⭐ IMPORTANT
+
+        window.location.href = "dashboard.html";    // better redirect
+    }
+}
+</script>
+
+</body>
+</html>

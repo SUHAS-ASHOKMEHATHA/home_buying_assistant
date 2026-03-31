@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Prediction Result</title>
+
+<style>
+
+/* ===== RESET ===== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+/* ===== BODY ===== */
+body {
+    min-height: 100vh;
+    color: #fff;
+
+    background: linear-gradient(-45deg, #0f2027, #203a43, #2c5364, #1c1c2b);
+    background-size: 400% 400%;
+    animation: bgMove 12s ease infinite;
+}
+
+@keyframes bgMove {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+/* ===== HEADER ===== */
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 50px;
+
+    background: rgba(255,255,255,0.05);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+}
+
+header h1 {
+    text-shadow: 0 0 10px rgba(0,255,255,0.5);
+}
+
+/* ===== NAV ===== */
+nav a {
+    margin: 0 10px;
+    text-decoration: none;
+    color: white;
+    padding: 8px 14px;
+    border-radius: 12px;
+    transition: 0.3s;
+}
+
+nav a:hover {
+    background: rgba(255,255,255,0.15);
+    box-shadow: 0 0 10px rgba(0,255,255,0.6);
+}
+
+/* ===== SECTION ===== */
+section {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: calc(100vh - 80px);
+}
+
+/* ===== RESULT CARD ===== */
+.result-box {
+    width: 420px;
+    max-width: 95%;
+    padding: 40px;
+
+    border-radius: 25px;
+    text-align: center;
+
+    background: rgba(255,255,255,0.08);
+    backdrop-filter: blur(18px);
+    border: 1px solid rgba(255,255,255,0.15);
+
+    box-shadow: 0 0 40px rgba(0,0,0,0.5);
+    animation: fadeIn 0.8s ease;
+}
+
+/* ===== RESULT TEXT ===== */
+#result {
+    font-size: 28px;
+    font-weight: bold;
+    margin-bottom: 20px;
+}
+
+/* ===== APPROVED STYLE ===== */
+.approved {
+    color: #00ffcc;
+    text-shadow: 0 0 15px rgba(0,255,200,0.7);
+}
+
+/* ===== REJECTED STYLE ===== */
+.rejected {
+    color: #ff4d6d;
+    text-shadow: 0 0 15px rgba(255,77,109,0.7);
+}
+
+/* ===== ICON ANIMATION ===== */
+.result-icon {
+    font-size: 50px;
+    margin-bottom: 15px;
+    animation: pop 0.5s ease;
+}
+
+@keyframes pop {
+    0% { transform: scale(0.5); opacity: 0; }
+    100% { transform: scale(1); opacity: 1; }
+}
+
+/* ===== BUTTONS ===== */
+.actions {
+    margin-top: 20px;
+}
+
+.actions a {
+    display: inline-block;
+    margin: 8px;
+    padding: 10px 16px;
+    border-radius: 12px;
+    text-decoration: none;
+
+    background: rgba(0,255,255,0.2);
+    color: white;
+
+    transition: 0.3s;
+}
+
+.actions a:hover {
+    background: rgba(0,255,255,0.4);
+    box-shadow: 0 0 12px rgba(0,255,255,0.6);
+}
+
+/* ===== ANIMATION ===== */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 768px) {
+    header {
+        flex-direction: column;
+        gap: 10px;
+        text-align: center;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>📈 Prediction Result</h1>
+    <nav>
+        <a href="prediction.html">Back</a>
+        <a href="dashboard.html">Dashboard</a>
+    </nav>
+</header>
+
+<section>
+
+    <div class="result-box">
+
+        <!-- ICON -->
+        <div id="icon" class="result-icon"></div>
+
+        <!-- RESULT TEXT -->
+        <div id="result"></div>
+
+        <!-- ACTION BUTTONS -->
+        <div class="actions">
+            <a href="prediction.html">🔄 Try Again</a>
+            <a href="index.html">🏠 Home</a>
+        </div>
+
+    </div>
+
+</section>
+
+<script>
+
+// ==============================
+// 📊 LOAD RESULT
+// ==============================
+window.onload = function () {
+
+    const result = localStorage.getItem("predictionResult");
+    const resultEl = document.getElementById("result");
+    const iconEl = document.getElementById("icon");
+
+    if (!result) {
+        resultEl.innerText = "No result found.";
+        return;
+    }
+
+    // ==============================
+    // ✅ APPROVED
+    // ==============================
+    if (result === "Approved") {
+        resultEl.innerText = "Loan Approved!";
+        resultEl.classList.add("approved");
+
+        iconEl.innerHTML = "✅";
+    }
+
+    // ==============================
+    // ❌ REJECTED
+    // ==============================
+    else {
+        resultEl.innerText = "Loan Rejected.";
+        resultEl.classList.add("rejected");
+
+        iconEl.innerHTML = "❌";
+    }
+};
+
+</script>
+
+</body>
+</html>

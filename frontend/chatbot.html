@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Chatbot</title>
+
+</head>
+<style>
+/* =========================
+   GOOGLE FONT (ADD IN HEAD)
+========================= */
+/* <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&display=swap" rel="stylesheet"> */
+
+/* =========================
+   RESET
+========================= */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    min-height: 100vh;
+    color: #fff;
+    overflow: hidden;
+
+    background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+    background-size: 300% 300%;
+    animation: gradientShift 12s ease infinite;
+}
+
+/* =========================
+   BACKGROUND ANIMATION
+========================= */
+@keyframes gradientShift {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+/* =========================
+   HEADER
+========================= */
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 16px 30px;
+
+    background: rgba(255,255,255,0.05);
+    backdrop-filter: blur(18px);
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+}
+
+header h1 {
+    font-size: 18px;
+    font-weight: 600;
+    color: #00eaff;
+}
+
+/* NAV */
+nav a {
+    text-decoration: none;
+    color: #ccc;
+    padding: 6px 12px;
+    border-radius: 8px;
+    transition: 0.3s;
+}
+
+nav a:hover {
+    background: rgba(255,255,255,0.1);
+    color: #00eaff;
+}
+
+/* =========================
+   CHAT LAYOUT
+========================= */
+section {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: calc(100vh - 70px);
+    padding: 10px;
+}
+
+/* =========================
+   CHAT CONTAINER
+========================= */
+.chat-container {
+    width: 420px;
+    max-width: 95%;
+    height: 90%;
+
+    display: flex;
+    flex-direction: column;
+
+    border-radius: 20px;
+    overflow: hidden;
+
+    background: rgba(255,255,255,0.06);
+    backdrop-filter: blur(25px);
+    border: 1px solid rgba(255,255,255,0.15);
+
+    box-shadow: 0 20px 60px rgba(0,0,0,0.5);
+}
+
+/* =========================
+   CHATBOX
+========================= */
+#chatbox {
+    flex: 1;
+    padding: 15px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+/* SCROLL */
+#chatbox::-webkit-scrollbar {
+    width: 6px;
+}
+#chatbox::-webkit-scrollbar-thumb {
+    background: rgba(255,255,255,0.2);
+    border-radius: 10px;
+}
+
+/* =========================
+   MESSAGE BUBBLES
+========================= */
+.user-msg,
+.bot-msg {
+    padding: 10px 14px;
+    border-radius: 16px;
+    max-width: 75%;
+    font-size: 14px;
+    line-height: 1.4;
+    animation: fadeUp 0.3s ease;
+}
+
+/* USER */
+.user-msg {
+    align-self: flex-end;
+    background: linear-gradient(135deg, #00eaff, #00ff9d);
+    color: #000;
+}
+
+/* BOT */
+.bot-msg {
+    align-self: flex-start;
+    background: rgba(255,255,255,0.1);
+}
+
+/* =========================
+   INPUT AREA
+========================= */
+.chat-input {
+    display: flex;
+    padding: 10px;
+    gap: 8px;
+
+    border-top: 1px solid rgba(255,255,255,0.1);
+}
+
+/* INPUT */
+.chat-input input {
+    flex: 1;
+    padding: 12px;
+    border-radius: 12px;
+    border: none;
+    outline: none;
+
+    background: rgba(255,255,255,0.08);
+    color: white;
+}
+
+/* BUTTON */
+.chat-input button {
+    padding: 12px 16px;
+    border-radius: 12px;
+    border: none;
+    cursor: pointer;
+
+    background: linear-gradient(135deg, #00eaff, #00ff9d);
+    color: #000;
+    font-weight: 600;
+
+    transition: 0.25s;
+}
+
+.chat-input button:hover {
+    transform: scale(1.05);
+    box-shadow: 0 10px 20px rgba(0,255,255,0.4);
+}
+
+/* =========================
+   TYPING INDICATOR
+========================= */
+.typing {
+    display: flex;
+    gap: 5px;
+}
+
+.typing span {
+    width: 6px;
+    height: 6px;
+    background: #ccc;
+    border-radius: 50%;
+    animation: blink 1.4s infinite;
+}
+
+.typing span:nth-child(2) {
+    animation-delay: 0.2s;
+}
+.typing span:nth-child(3) {
+    animation-delay: 0.4s;
+}
+
+@keyframes blink {
+    0%, 80%, 100% { opacity: 0; }
+    40% { opacity: 1; }
+}
+
+/* =========================
+   ANIMATION
+========================= */
+@keyframes fadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* =========================
+   RESPONSIVE
+========================= */
+@media (max-width: 768px) {
+    .chat-container {
+        height: 95%;
+    }
+}
+</style>
+
+<body>
+
+<header>
+    <h1>💬 AI Chatbot</h1>
+    <nav id="navBar">
+    <a href="index.html">Home</a>
+    <a href="about.html">About</a>
+    <a href="contact.html">Contact</a>
+    <a href="chatbot.html">Chatbot</a>
+    <a href="prediction.html">Prediction</a>
+    <a href="upload.html">Upload</a>
+
+    <!-- Dynamic -->
+    <span id="authLinks"></span>
+</nav>
+</header>
+
+<section>
+
+    <div class="chat-container">
+
+        <div id="chatbox"></div>
+
+        <div class="chat-input">
+            <input type="text" id="message" placeholder="Ask about home loans...">
+            <button onclick="sendMessage()">Send</button>
+        </div>
+
+    </div>
+
+</section>
+
+<script src="js/api.js"></script>
+<script>
+/* ==============================
+   🔐 SESSION (PERSISTENT)
+============================== */
+let sessionId = localStorage.getItem("chat_session");
+
+if (!sessionId) {
+    sessionId = "session_" + Date.now();
+    localStorage.setItem("chat_session", sessionId);
+}
+
+
+/* ==============================
+   🧠 SEND MESSAGE
+============================== */
+async function sendMessage() {
+
+    const input = document.getElementById("message");
+    const chatbox = document.getElementById("chatbox");
+
+    const message = input.value.trim();
+    if (!message) return;
+
+    // ✅ Add user message safely
+    appendMessage(message, "user-msg");
+
+    input.value = "";
+
+    // ⏳ Show typing animation
+    const typingElement = showTyping();
+
+    try {
+
+        const res = await fetch("/api/chat/", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify({
+                message,
+                session_id: sessionId   // 🔥 IMPORTANT
+            })
+        });
+
+        const contentType = res.headers.get("content-type");
+
+        let data;
+
+        if (contentType && contentType.includes("application/json")) {
+            data = await res.json();
+        } else {
+            const text = await res.text();
+            console.error("Non-JSON response:", text);
+
+            updateMessage(typingElement, "⚠️ Invalid server response");
+            return;
+        }
+
+        console.log("CHAT RESPONSE:", data);
+
+        let reply = "No response from server";
+
+        if (data?.data?.reply) {
+            reply = data.data.reply;
+        } else if (data?.error) {
+            reply = data.error;
+        } else if (data?.message) {
+            reply = data.message;
+        }
+
+        // 🎨 Format reply (bullets + line breaks)
+        reply = formatReply(reply);
+
+        updateMessage(typingElement, reply);
+
+    } catch (err) {
+        console.error("Fetch Error:", err);
+        updateMessage(typingElement, "⚠️ Server connection error");
+    }
+}
+
+
+/* ==============================
+   🧩 APPEND MESSAGE
+============================== */
+function appendMessage(text, className) {
+    const chatbox = document.getElementById("chatbox");
+
+    const div = document.createElement("div");
+    div.className = className;
+
+    div.textContent = text; // 🔒 SAFE
+
+    chatbox.appendChild(div);
+    chatbox.scrollTop = chatbox.scrollHeight;
+
+    return div;
+}
+
+
+/* ==============================
+   ⏳ SHOW TYPING ANIMATION
+============================== */
+function showTyping() {
+    const chatbox = document.getElementById("chatbox");
+
+    const div = document.createElement("div");
+    div.className = "bot-msg";
+
+    div.innerHTML = `
+        <div class="typing">
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+    `;
+
+    chatbox.appendChild(div);
+    chatbox.scrollTop = chatbox.scrollHeight;
+
+    return div;
+}
+
+
+/* ==============================
+   🔄 UPDATE MESSAGE
+============================== */
+function updateMessage(element, newText) {
+    element.innerHTML = newText;
+}
+
+
+/* ==============================
+   🎨 FORMAT RESPONSE
+============================== */
+function formatReply(text) {
+
+    // bullets
+    text = text.replace(/\n\* /g, "<br>• ");
+    text = text.replace(/\n- /g, "<br>• ");
+
+    // line breaks
+    text = text.replace(/\n/g, "<br>");
+
+    return text;
+}
+
+
+/* ==============================
+   ⌨️ ENTER KEY SUPPORT
+============================== */
+document.getElementById("message").addEventListener("keypress", function(e) {
+    if (e.key === "Enter") {
+        sendMessage();
+    }
+});
+</script>
+
+</body>
+</html>

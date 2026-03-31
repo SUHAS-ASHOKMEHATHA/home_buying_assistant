@@ -1,0 +1,14 @@
+flask
+flask-cors
+python-dotenv
+google-genai
+psycopg2-binary
+joblib
+numpy
+scikit-learn
+pdfplumber
+werkzeug
+gunicorn
+pandas
+xgboost
+

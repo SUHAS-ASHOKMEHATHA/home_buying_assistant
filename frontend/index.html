@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Home Buying Assistant</title>
+
+    <!-- Google Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+    <style>
+/* =========================
+   RESET
+========================= */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* =========================
+   BODY
+========================= */
+body {
+    font-family: 'Inter', sans-serif;
+    min-height: 100vh;
+    color: #fff;
+    overflow-x: hidden;
+
+    background:
+        linear-gradient(135deg, rgba(15,32,39,0.85), rgba(32,58,67,0.85), rgba(44,83,100,0.85)),
+        url('https://images.unsplash.com/photo-1560518883-ce09059eeffa') no-repeat center/cover;
+
+    background-size: 300% 300%, cover;
+    animation: gradientShift 12s ease infinite;
+}
+
+/* =========================
+   BACKGROUND ANIMATION
+========================= */
+@keyframes gradientShift {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+/* =========================
+   IMAGE ENTRY ANIMATION
+========================= */
+@keyframes fadeSlideIn {
+    0% {
+        opacity: 0;
+        transform: translateY(40px) scale(0.95);
+    }
+    100% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+/* =========================
+   FLOATING ANIMATION
+========================= */
+@keyframes float {
+    0%   { transform: translateY(0px); }
+    50%  { transform: translateY(-12px); }
+    100% { transform: translateY(0px); }
+}
+
+/* =========================
+   HEADER
+========================= */
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 18px 60px;
+    background: rgba(255,255,255,0.05);
+    backdrop-filter: blur(20px);
+}
+
+header h1 {
+    font-size: 20px;
+    color: #00eaff;
+}
+
+/* NAV */
+nav a {
+    margin-left: 12px;
+    text-decoration: none;
+    color: #ccc;
+    padding: 8px 14px;
+    border-radius: 10px;
+    transition: 0.3s;
+}
+
+nav a:hover {
+    background: rgba(255,255,255,0.1);
+    color: #00eaff;
+}
+
+/* =========================
+   HERO SECTION
+========================= */
+.hero {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 30px;
+
+    padding: 100px 60px;
+    flex-wrap: wrap;
+
+    max-width: 1100px;
+    margin: auto;
+}
+
+/* TEXT */
+.hero-text {
+    max-width: 480px;
+}
+
+/* IMAGE (MODERN FLOATING 🔥) */
+.hero-img {
+    width: 380px;
+    height: 300px;
+    object-fit: cover;
+
+    border-radius: 20px;
+    box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+    border: 1px solid rgba(255,255,255,0.1);
+
+    animation: fadeSlideIn 1s ease forwards, float 4s ease-in-out infinite;
+
+    transition: transform 0.4s ease, box-shadow 0.4s ease;
+}
+
+/* HOVER EFFECT */
+.hero-img:hover {
+    transform: translateY(-8px) scale(1.06);
+    box-shadow: 0 30px 70px rgba(0,0,0,0.7);
+}
+
+/* =========================
+   BUTTONS
+========================= */
+.buttons {
+    display: flex;
+    gap: 12px;
+    margin-top: 20px;
+    flex-wrap: wrap;
+}
+
+.buttons a {
+    padding: 12px 22px;
+    border-radius: 14px;
+    text-decoration: none;
+    font-weight: 500;
+    transition: 0.3s;
+}
+
+.buttons a:first-child {
+    background: linear-gradient(135deg, #00eaff, #00ff9d);
+    color: #000;
+}
+
+.buttons a:not(:first-child) {
+    background: rgba(255,255,255,0.08);
+    color: #fff;
+    border: 1px solid rgba(255,255,255,0.2);
+}
+
+.buttons a:hover {
+    transform: translateY(-3px);
+}
+
+/* =========================
+   FEATURES
+========================= */
+.features {
+    display: flex;
+    justify-content: center;
+    gap: 25px;
+    padding: 60px 20px;
+    flex-wrap: wrap;
+}
+
+.card {
+    width: 280px;
+    padding: 25px;
+    border-radius: 20px;
+    background: rgba(255,255,255,0.06);
+    backdrop-filter: blur(25px);
+    border: 1px solid rgba(255,255,255,0.15);
+    transition: 0.3s;
+}
+
+.card:hover {
+    transform: translateY(-10px);
+}
+
+.card h3 {
+    color: #00ffd5;
+}
+
+.card p {
+    color: #ccc;
+}
+
+/* =========================
+   FOOTER
+========================= */
+footer {
+    text-align: center;
+    padding: 20px;
+    color: #aaa;
+}
+
+/* =========================
+   RESPONSIVE
+========================= */
+@media (max-width: 768px) {
+    .hero {
+        flex-direction: column;
+        text-align: center;
+        padding: 80px 20px;
+    }
+
+    .hero-img {
+        width: 90%;
+        height: auto;
+        animation: fadeSlideIn 1s ease forwards; /* disable float on mobile */
+    }
+}
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h1>🏠 Home Buying Assistant</h1>
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="contact.html">Contact</a>
+        <a href="chatbot.html">Chatbot</a>
+        <a href="prediction.html">Prediction</a>
+        <a href="upload.html">Upload</a>
+        <span id="authLinks"></span>
+    </nav>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+
+    <div class="hero-text">
+        <h2>Your Smart Guide to Home Buying</h2>
+        <p>Get loan predictions, AI guidance, and document insights in one place.</p>
+
+        <div class="buttons">
+            <a href="chatbot.html">💬 Ask AI</a>
+            <a href="prediction.html">📊 Check Loan</a>
+            <a href="upload.html">📄 Upload Document</a>
+        </div>
+    </div>
+
+    <img src="https://images.stockcake.com/public/a/3/9/a398c3fc-790b-4c2c-8715-c8d5c627b08a_large/smiling-professional-man-stockcake.jpg" class="hero-img">
+
+</section>
+
+<!-- FEATURES -->
+<section class="features">
+    <div class="card">
+        <h3>🤖 AI Chatbot</h3>
+        <p>Get expert advice on loans and mortgages.</p>
+    </div>
+
+    <div class="card">
+        <h3>📊 Loan Prediction</h3>
+        <p>Check eligibility instantly using ML.</p>
+    </div>
+
+    <div class="card">
+        <h3>📄 PDF Analysis</h3>
+        <p>Extract key loan details automatically.</p>
+    </div>
+</section>
+
+<footer>
+    <p>© 2026 Home Buying Assistant</p>
+</footer>
+
+<script>
+window.onload = function () {
+    const email = localStorage.getItem("userEmail");
+    const auth = document.getElementById("authLinks");
+
+    if (email) {
+        auth.innerHTML = `
+            <a href="dashboard.html">Dashboard</a>
+            <a href="#" onclick="logout()">Logout</a>
+        `;
+    } else {
+        auth.innerHTML = `<a href="login.html">Login</a>`;
+    }
+};
+
+function logout() {
+    localStorage.removeItem("userEmail");
+    window.location.href = "login.html";
+}
+</script>
+
+</body>
+</html>
